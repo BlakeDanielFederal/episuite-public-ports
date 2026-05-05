@@ -1,0 +1,32 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: episuite-ports/gateway:0.3.0
+    container_name: episuite-ports-gateway
+    ports:
+      - "8003:8003"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8003
+      - CORS_ORIGINS=*
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Placeholder: validation oracle running EPI Suite BIOWINNT.exe under Wine.
+  # Activated only with `docker compose --profile oracle up`. Wiring is
+  # deferred to a follow-on phase (see plan + docs/porting-notes.md).
+  wine-oracle:
+    image: scottyhardy/docker-wine:stable
+    container_name: episuite-ports-wine-oracle
+    profiles:
+      - oracle
+    volumes:
+      - ./data/episuitefiles:/wine/episuitefiles:ro
+    command: ["sleep", "infinity"]

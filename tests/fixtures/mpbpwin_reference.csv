@@ -1,0 +1,15 @@
+name,smiles,bp_c_pred,mp_c_pred,vp_pa_pred,phase_25c,bp_lit,mp_lit,vp_pa_lit,notes
+benzene,c1ccccc1,85.43,-82.84,12694,liquid,80.1,5.5,12700,Joback over-estimates aromatic BP slightly; aromatic MP under-estimated (well-known)
+toluene,Cc1ccccc1,113.32,-62.78,4641,liquid,110.6,-95.0,3789,methylbenzene
+ethanol,CCO,64.43,-88.04,17984,liquid,78.4,-114.1,7866,small alcohol
+acetic acid,CC(=O)O,117.69,-22.61,2879,liquid,118.1,16.6,2074,
+naphthalene,c1ccc2ccccc2c1,200.86,-4.04,194.7,liquid,218.0,80.2,11.0,naphthalene MP+phase mis-predicted by Joback (predicted liquid; actual is solid at 25C)
+phenol,Oc1ccccc1,166.10,-3.40,357.7,liquid,181.7,40.5,47.0,phenol Joback predicts liquid; actual is solid at 25C (low-temperature solid)
+aniline,Nc1ccccc1,162.94,-12.31,485.4,liquid,184.1,-6.0,89.0,
+chlorobenzene,Clc1ccccc1,127.79,-49.20,2543,liquid,131.7,-45.6,1591,
+octane,CCCCCCCC,109.45,-71.51,5170,liquid,125.7,-56.8,1864,Joback under-estimates long-alkane BP (well-known)
+caffeine,CN1C=NC2=C1C(=O)N(C(=O)N2C)C,367.18,191.91,0.01142,solid,178.0,235.0,1.86e-07,Joback over-estimates BP because caffeine decomposes before boiling
+atrazine,CCNc1nc(NC(C)C)nc(Cl)n1,444.55,219.55,0.0000452,solid,N/A,175.0,4.0e-5,VP literature match within factor of 2
+diethyl phthalate,CCOC(=O)c1ccccc1C(=O)OCC,349.11,82.82,0.08976,solid,295.0,-40.5,0.22,
+glycerol,OCC(O)CO,271.19,31.29,0.1757,solid,290.0,17.8,0.027,Joback predicts solid for glycerol; actual is viscous liquid at 25C with MP near 18C
+acetone,CC(=O)C,48.96,-92.36,42420,liquid,56.1,-94.7,30800,

@@ -1,0 +1,16 @@
+name,smiles,log_h_pred,h_pred_atmm3,h_dim_pred,phase,h_lit_atmm3,notes
+benzene,c1ccccc1,-2.716,0.001924,0.07864,liquid,0.00555,Mackay et al. handbook
+toluene,Cc1ccccc1,-2.844,0.001432,0.05855,liquid,0.00661,
+ethanol,CCO,-4.252,5.595e-05,0.002287,liquid,5e-06,Sander 2015 — small alcohols typically over-estimated
+acetone,CC(=O)C,-3.283,0.0005214,0.02131,liquid,3.5e-05,
+phenol,Oc1ccccc1,-4.560,2.756e-05,0.001127,liquid,4e-07,Yalkowsky GSE under-estimates polar H-bonding
+aniline,Nc1ccccc1,-4.551,2.81e-05,0.001149,liquid,1.4e-06,
+chlorobenzene,Clc1ccccc1,-2.760,0.001738,0.07103,liquid,0.0037,
+naphthalene,c1ccc2ccccc2c1,-3.376,0.0004211,0.01721,liquid,0.00043,nearly exact match — Joback-Yalkowsky-Mackay all behave well here
+octane,CCCCCCCC,-1.425,0.03756,1.535,liquid,3.2,Joback under-estimates long-alkane Tb -> propagates
+hexane,CCCCCC,-1.496,0.03188,1.303,liquid,1.84,
+atrazine,CCNc1nc(NC(C)C)nc(Cl)n1,-9.128,7.443e-10,3.042e-08,solid,2.5e-09,within 0.5 log unit
+PCB-1,Clc1ccc(-c2ccccc2)cc1,-3.826,0.0001491,0.006096,solid,0.00027,
+m-xylene,Cc1cccc(C)c1,-2.981,0.001044,0.04266,liquid,0.007,
+triethylamine,CCN(CC)CC,-2.947,0.001129,0.04615,liquid,0.0015,
+diethyl phthalate,CCOC(=O)c1ccccc1C(=O)OCC,-6.934,1.163e-07,4.753e-06,solid,6.1e-07,

@@ -1,0 +1,299 @@
+{
+  "model": "BIOWIN3+BIOWIN4",
+  "description": "Aerobic biodegradation expert-survey models. BIOWIN3 = ultimate biodegradation timeframe; BIOWIN4 = primary biodegradation timeframe. Linear regression over fragment counts + molecular weight + intercept.",
+  "citation": "Boethling, R. S.; Howard, P. H.; Meylan, W.; Stiteler, W.; Beauman, J.; Tirado, N. (1994). Group contribution method for predicting probability and rate of aerobic biodegradation. Environ. Sci. Technol. 28(3): 459-465. DOI: 10.1021/es00052a018",
+  "smarts_provenance": "SMARTS patterns transcribed verbatim from ifsqsar v1.1.1 (https://github.com/tnbrowncontam/ifsqsar) — file models/other_qsar_biowin3_usm_mlrx.py — which describes itself as a 'partial approximate clone' of the published Boethling 1994 method. Coefficients identical to ifsqsar's published values, which originate from the 1994 paper's Table 1.",
+  "intercept_ultimate": 3.19917051,
+  "intercept_primary": 3.847737,
+  "mw_coefficient_ultimate": -0.00220987,
+  "mw_coefficient_primary": -0.001442756,
+  "fragments": [
+    {
+      "id": "nitroso",
+      "name": "Nitroso [-N-N=O]",
+      "smarts": "[Nv3;H1&$(N-[#6!$(C=O)]),H0&$(N(-[#6!$(C=O)])-[#6!$(C=O)])]-[NH0v3]=O",
+      "ultimate_weight": -0.38513,
+      "primary_weight": 0.01848
+    },
+    {
+      "id": "linear_c4_terminal",
+      "name": "Linear C4 terminal chain [CCC-CH3]",
+      "smarts": "[C!$(C=O);D2,D1]~[CD2]~[CD2]-[CH3]",
+      "ultimate_weight": 0.29834,
+      "primary_weight": 0.26907
+    },
+    {
+      "id": "aliphatic_alcohol",
+      "name": "Aliphatic alcohol [-OH]",
+      "smarts": "[OH$(O-[C!$(C=[!#6])])!$(O-[CH0X4])]",
+      "ultimate_weight": 0.15997,
+      "primary_weight": 0.12945
+    },
+    {
+      "id": "aromatic_alcohol",
+      "name": "Aromatic alcohol [-OH] (phenol)",
+      "smarts": "[OH$(O-c)]",
+      "ultimate_weight": 0.05638,
+      "primary_weight": 0.03969
+    },
+    {
+      "id": "aliphatic_acid",
+      "name": "Aliphatic acid [-C(=O)-OH]",
+      "smarts": "[OH]-[C$(C-C)]=O",
+      "ultimate_weight": 0.364605,
+      "primary_weight": 0.38557
+    },
+    {
+      "id": "aromatic_acid",
+      "name": "Aromatic acid [-C(=O)-OH]",
+      "smarts": "[OH]-[C$(C-c)]=O",
+      "ultimate_weight": 0.08787,
+      "primary_weight": 0.00775
+    },
+    {
+      "id": "aldehyde",
+      "name": "Aldehyde [-CHO]",
+      "smarts": "O=[C!$(C-O);H1,H2]",
+      "ultimate_weight": 0.02232,
+      "primary_weight": 0.19664
+    },
+    {
+      "id": "ester",
+      "name": "Ester [-C(=O)-O-C]",
+      "smarts": "O=[C!$(C(O)[O,N,S])]-[O$([#8]-,:[#6!$(C=O)])]",
+      "ultimate_weight": 0.14021,
+      "primary_weight": 0.22896
+    },
+    {
+      "id": "amide_v1",
+      "name": "Amide [-C(=O)-N or -C(=S)-N] (form 1)",
+      "smarts": "[Nv3;H2,H1&$(N-[P,#6;!$(C=O)]),H0&$(N(-[#6!$(C=O)])-[#6!$(C=O)]),H0&$(N=[#6])]-[C!$(C(-N)-[O,N,S])!$(C(=N)-[O,N,S])]=[S,O]",
+      "ultimate_weight": -0.05421,
+      "primary_weight": 0.20543
+    },
+    {
+      "id": "amide_v2",
+      "name": "Amide [-C(=O)-N or -C(=S)-N] (form 2, tautomer)",
+      "smarts": "[Nv3;H1,H0&$(N-[P,#6;!$(C=O)])]=[C!$(C(=N)(-[H1;S,O])-[O,N,S])]-[H1;S,O]",
+      "ultimate_weight": -0.05421,
+      "primary_weight": 0.20543
+    },
+    {
+      "id": "triazine_symmetric",
+      "name": "Triazine ring (symmetric)",
+      "smarts": "c1ncncn1",
+      "ultimate_weight": -0.24586,
+      "primary_weight": -0.05752
+    },
+    {
+      "id": "aliphatic_chloride",
+      "name": "Aliphatic chloride [-Cl]",
+      "smarts": "[Cl$(Cl-C)]",
+      "ultimate_weight": -0.17318,
+      "primary_weight": -0.10061
+    },
+    {
+      "id": "aromatic_chloride",
+      "name": "Aromatic chloride [-Cl]",
+      "smarts": "[Cl$(Cl-c)]",
+      "ultimate_weight": -0.2066,
+      "primary_weight": -0.16534
+    },
+    {
+      "id": "aliphatic_bromide",
+      "name": "Aliphatic bromide [-Br]",
+      "smarts": "[Br$(Br-C)]",
+      "ultimate_weight": 0.02895,
+      "primary_weight": 0.03538
+    },
+    {
+      "id": "aromatic_bromide",
+      "name": "Aromatic bromide [-Br]",
+      "smarts": "[Br$(Br-c)]",
+      "ultimate_weight": -0.136,
+      "primary_weight": -0.15351
+    },
+    {
+      "id": "aromatic_iodide",
+      "name": "Aromatic iodide [-I]",
+      "smarts": "[I$(I-c)]",
+      "ultimate_weight": -0.04494,
+      "primary_weight": -0.12707
+    },
+    {
+      "id": "aromatic_fluoride",
+      "name": "Aromatic fluoride [-F]",
+      "smarts": "[F$(F-c)]",
+      "ultimate_weight": -0.40694,
+      "primary_weight": 0.01346
+    },
+    {
+      "id": "quaternary_carbon",
+      "name": "Carbon with 4 single bonds & no hydrogens (quaternary C)",
+      "smarts": "[CH0X4!$(C(-F)(-F)(-F)-[!#1!#9])]",
+      "ultimate_weight": -0.21212,
+      "primary_weight": -0.15344
+    },
+    {
+      "id": "aromatic_nitro",
+      "name": "Aromatic nitro [-NO2]",
+      "smarts": "[N$(N-c)](=O)=O",
+      "ultimate_weight": -0.16959,
+      "primary_weight": -0.10838
+    },
+    {
+      "id": "aliphatic_amine",
+      "name": "Aliphatic amine [-NH2 or -NH-]",
+      "smarts": "[Nv3;H2&$(N-C),H1&$(N(-C)-C)]",
+      "ultimate_weight": 0.02444,
+      "primary_weight": 0.04328
+    },
+    {
+      "id": "aromatic_amine_v1",
+      "name": "Aromatic amine [-NH2 or -NH-] (form 1)",
+      "smarts": "[Nv3$(N-c)!$(N-C=[O,S,N]);H2,H1]",
+      "ultimate_weight": -0.13495,
+      "primary_weight": -0.10838
+    },
+    {
+      "id": "aromatic_amine_v2",
+      "name": "Aromatic amine [-NH2 or -NH-] (form 2, tautomer)",
+      "smarts": "[Nv3$(N=c)!$(N-C=[O,S,N]);H1,H0]",
+      "ultimate_weight": -0.13495,
+      "primary_weight": -0.10838
+    },
+    {
+      "id": "nitrile",
+      "name": "Cyanide / Nitrile [-C#N]",
+      "smarts": "[C$(C-[#6])]#[Nv3]",
+      "ultimate_weight": -0.08238,
+      "primary_weight": -0.0652
+    },
+    {
+      "id": "sulfonic_acid_aromatic",
+      "name": "Sulfonic acid / salt — aromatic attach",
+      "smarts": "[S$(S-c)](=O)(=O)[OH]",
+      "ultimate_weight": 0.14221,
+      "primary_weight": 0.02162
+    },
+    {
+      "id": "sulfonic_acid_aliphatic",
+      "name": "Sulfonic acid / salt — aliphatic attach",
+      "smarts": "[S$(S-C)](=O)(=O)[OH]",
+      "ultimate_weight": 0.19259,
+      "primary_weight": 0.17714
+    },
+    {
+      "id": "pyridine_ring",
+      "name": "Pyridine ring",
+      "smarts": "n1[cR1][cR1][cR1][cR1][cR1]1",
+      "ultimate_weight": -0.21417,
+      "primary_weight": -0.01874
+    },
+    {
+      "id": "aromatic_ether",
+      "name": "Aromatic ether [-O-aromatic carbon]",
+      "smarts": "[O$(O(-c)-[#6!$(C=O)])]",
+      "ultimate_weight": -0.05812,
+      "primary_weight": 0.07712
+    },
+    {
+      "id": "aliphatic_ether",
+      "name": "Aliphatic ether [C-O-C]",
+      "smarts": "[O$(O(-C)-C)!$(O-C=O)]",
+      "ultimate_weight": -0.00867,
+      "primary_weight": -0.00974
+    },
+    {
+      "id": "ketone",
+      "name": "Ketone [-C-C(=O)-C-]",
+      "smarts": "[C$(C(-[#6!$([#6]=O)])-[#6!$([#6]=O)])]=O",
+      "ultimate_weight": -0.02248,
+      "primary_weight": -0.02222
+    },
+    {
+      "id": "tertiary_amine",
+      "name": "Tertiary amine",
+      "smarts": "[Nv3$(N(-[#6])(-[#6])-[#6])!$(N-C=[O,S,N])]",
+      "ultimate_weight": -0.2548,
+      "primary_weight": -0.288
+    },
+    {
+      "id": "phosphate_ester",
+      "name": "Phosphate ester",
+      "smarts": "[O,S]=P(-[O,S;$(*-[#6])])(-[O,S;$(*-[#6])])-[O,S;$(*-[#6])]",
+      "ultimate_weight": 0.15373,
+      "primary_weight": 0.46535
+    },
+    {
+      "id": "alkyl_on_aromatic",
+      "name": "Alkyl substituent on aromatic ring",
+      "smarts": "[C!H0$(C-c)!$(C=,#*)!$(C(F)(F)F)!$(C-[O,S]-[C,P]=[O,S])!$(C-C#N)!$(C-[OH])]",
+      "ultimate_weight": -0.07485,
+      "primary_weight": -0.06853
+    },
+    {
+      "id": "azo_group",
+      "name": "Azo group [-N=N-]",
+      "smarts": "[Nv3$(N-[#6])]=[Nv3$(N-[#6])]",
+      "ultimate_weight": -0.30036,
+      "primary_weight": -0.05279
+    },
+    {
+      "id": "carbamate_or_thiocarbamate",
+      "name": "Carbamate or Thiocarbamate",
+      "smarts": "[O,S;v2&$(*(-C)-[#6])]-C(=[O,S])-[Nv3!$(N~[!#1!#6])]",
+      "ultimate_weight": -0.04671,
+      "primary_weight": 0.19363
+    },
+    {
+      "id": "trifluoromethyl",
+      "name": "Trifluoromethyl group [-CF3]",
+      "smarts": "[C$(C(-F)(-F)(-F)-[!#1!#9])]",
+      "ultimate_weight": -0.51296,
+      "primary_weight": -0.2744
+    },
+    {
+      "id": "unsubstituted_phenyl",
+      "name": "Unsubstituted phenyl group (C6H5-)",
+      "smarts": "[cH0$(c-[!#1])]1[cH1][cH1][cH1][cH1][cH1]1",
+      "ultimate_weight": 0.02201,
+      "primary_weight": 0.00489
+    },
+    {
+      "id": "unsubstituted_aromatic_benzene",
+      "name": "Unsubstituted aromatic (≤3 rings): benzene",
+      "smarts": "[cH]1:[cH]:[cH]:[cH]:[cH]:[cH]:1",
+      "ultimate_weight": -0.58591,
+      "primary_weight": -0.3428
+    },
+    {
+      "id": "unsubstituted_aromatic_naphthalene",
+      "name": "Unsubstituted aromatic (≤3 rings): naphthalene",
+      "smarts": "[cH]1:[cH]:[cH]:[cH]:[cH0R2x3]2:[cH0R2x3]:1:[cH]:[cH]:[cH]:[cH]:2",
+      "ultimate_weight": -0.58591,
+      "primary_weight": -0.3428
+    },
+    {
+      "id": "unsubstituted_aromatic_75_naphthalene",
+      "name": "Unsubstituted aromatic (≤3 rings): 7:5 naphthalene (acenaphthylene-like)",
+      "smarts": "[cH]1:[cH]:[cH]:[cH0R2x3]2-[cH0R2x3](:[cH]:[cH]:1):[cH]:[cH]:[cH]:2",
+      "ultimate_weight": -0.58591,
+      "primary_weight": -0.3428
+    },
+    {
+      "id": "unsubstituted_aromatic_anthracene",
+      "name": "Unsubstituted aromatic (≤3 rings): anthracene",
+      "smarts": "[cH]2:[cH]:[cH]:[cH]:[cH0R2x3]3:[cH]:[cH0R2x3]1:[cH]:[cH]:[cH]:[cH]:[cH0R2x3]:1:[cH]:[cH0R2x3]:2:3",
+      "ultimate_weight": -0.58591,
+      "primary_weight": -0.3428
+    },
+    {
+      "id": "unsubstituted_aromatic_phenanthrene",
+      "name": "Unsubstituted aromatic (≤3 rings): phenanthrene",
+      "smarts": "[cH]2:[cH]:[cH]:[cH]:[cH0R2x3]3:[cH]:[cH]:[cH0R2x3]1:[cH]:[cH]:[cH]:[cH]:[cH0R2x3]:1:[cH0R2x3]:2:3",
+      "ultimate_weight": -0.58591,
+      "primary_weight": -0.3428
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+name,smiles,b3_expected,b4_expected,b3_category,b4_category,notes
+methane,C,3.16,3.82,weeks,days,smallest substrate
+ethanol,CCO,3.26,3.91,weeks,days,readily-biodegradable polar solvent
+acetic acid,CC(=O)O,3.43,4.15,weeks,days,carboxylic-acid representative
+n-octane,CCCCCCCC,3.54,4.22,days,days,linear alkane (terminal C4 fragments)
+benzene,c1ccccc1,2.44,3.39,months,weeks,unsubstituted aromatic
+toluene,Cc1ccccc1,2.94,3.65,weeks,days,methylbenzene (alkyl-on-ring)
+phenol,Oc1ccccc1,3.07,3.76,weeks,days,aromatic alcohol
+aniline,Nc1ccccc1,2.88,3.61,weeks,days,aromatic amine
+chlorobenzene,Clc1ccccc1,2.77,3.52,weeks,days,aromatic halide
+naphthalene,c1ccc2ccccc2c1,2.33,3.32,months,weeks,fused 2-ring aromatic
+acetonitrile,CC#N,3.03,3.72,weeks,days,nitrile
+atrazine,CCNc1nc(NC(C)C)nc(Cl)n1,2.00,3.10,months,weeks,triazine pesticide; recalcitrant
+biphenyl chloride (PCB-1),Clc1ccc(-c2ccccc2)cc1,2.60,3.42,weeks,weeks,monochlorobiphenyl (easiest PCB)
+triethylamine,CCN(CC)CC,2.72,3.41,weeks,weeks,tertiary aliphatic amine
+benzaldehyde,O=Cc1ccccc1,3.01,3.90,weeks,days,aromatic aldehyde
+diethyl phthalate,CCOC(=O)c1ccccc1C(=O)OCC,2.99,3.98,weeks,days,common plasticizer (di-ester)
